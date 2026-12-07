@@ -33,12 +33,11 @@ jobs:
 
       - name: Ganti BakaSU ke SukiSU Nova
         run: |
-          # Hapus folder KernelSU/BakaSU bawaan lalu tarik SukiSU Nova
           rm -rf KernelSU drivers/kernelsu
           curl -LSs "https://githubusercontent.com" | bash -s builtin
 
-          # Tambahkan CONFIG_KPM=y ke fragmen lavender_susfs.config agar fitur KPM ikut aktif
           cat << 'EOF' >> arch/arm64/configs/vendor/xiaomi/lavender_susfs.config
+          CONFIG_KSU=y
           CONFIG_KPM=y
           CONFIG_KALLSYMS=y
           CONFIG_KALLSYMS_ALL=y
